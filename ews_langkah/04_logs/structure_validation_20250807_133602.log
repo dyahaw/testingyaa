@@ -1,0 +1,31 @@
+EWS Structure Validation Report
+Generated: 2025-08-07T13:36:02.155086
+==================================================
+
+VALIDATION RESULTS:
+PASS: Directory 01_config exists
+PASS: Directory 02_data_testing exists
+PASS: Directory 02_data_testing/dm_customer exists
+PASS: Directory 02_data_testing/acl_datalake exists
+PASS: Directory 02_data_testing/prd_acl_datalake exists
+PASS: Directory 03_scripts exists
+PASS: Directory 03_scripts/ews_modules exists
+PASS: Directory 04_logs exists
+PASS: Directory 05_output exists
+PASS: Directory 06_database_migration exists
+PASS: Directory 07_reports exists
+PASS: Directory 08_tests exists
+PASS: Directory 09_documentation exists
+PASS: 01_config/environment_config_enhanced.ini readable (5 sections)
+PASS: 01_config/ews_job_config.csv readable (2 rows)
+PASS: 01_config/ews_rules_config_enhanced.csv readable (13 rows)
+PASS: 01_config/schemas_enhanced.json valid JSON
+PASS: Test data 02_data_testing/dm_customer/customer_icons.csv available (10 rows)
+PASS: Test data 02_data_testing/dm_customer/customer_dplk.csv available (7 rows)
+PASS: Test data 02_data_testing/acl_datalake/mart_dpk.csv available (12 rows)
+PASS: Test data 02_data_testing/prd_acl_datalake/mart_customer_consent_all.csv available (4 rows)
+PASS: Found 6/6 modules
+
+WARNINGS (0):
+
+ERRORS (0):

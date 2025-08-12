@@ -1,0 +1,3 @@
+job_id,job_name,pipeline_name,department,target_start_time,sla_time,description,is_active,created_date,owner_team
+1,MART_CONSENT_ALL,CONSENT_ALL,RISK,02:00:00,06:00:00,Job untuk menghasilkan mart customer consent dari data ICONS dan DPLK,True,2025-08-07,DATA_OPS
+2,MART_DPK,DPK_MART,TREASURY,03:00:00,07:00:00,Job untuk menghasilkan mart dana pihak ketiga,True,2025-08-07,DATA_OPS

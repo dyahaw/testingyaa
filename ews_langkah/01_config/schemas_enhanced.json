@@ -1,0 +1,250 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "last_updated": "2025-08-07T10:13:36.049186",
+    "environment": "testing",
+    "description": "Upgraded from legacy schema",
+    "migration_timestamp": "20250807_101335"
+  },
+  "schemas": {
+    "dm_customer": {
+      "description": "Schema untuk master data customer",
+      "tables": {
+        "customer_icons": {
+          "description": "Master data customer dari sistem ICONS",
+          "columns": [
+            {
+              "name": "cif_key",
+              "type": "string",
+              "nullable": false,
+              "description": "Customer Identification Number"
+            },
+            {
+              "name": "nik",
+              "type": "string",
+              "nullable": true,
+              "description": "Nomor Identitas Kependudukan"
+            },
+            {
+              "name": "customer_name",
+              "type": "string",
+              "nullable": true,
+              "description": "Nama lengkap customer"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date",
+              "nullable": false,
+              "description": "Tanggal data efektif"
+            },
+            {
+              "name": "segment",
+              "type": "string",
+              "nullable": true,
+              "description": "Segmen customer (RETAIL, SME, CORPORATE, dll)"
+            },
+            {
+              "name": "created_timestamp",
+              "type": "timestamp",
+              "nullable": true,
+              "description": "Waktu data dibuat"
+            }
+          ],
+          "primary_key": [
+            "cif_key",
+            "as_of_date"
+          ],
+          "partition_column": "as_of_date",
+          "data_quality_rules": {
+            "cif_key": {
+              "pattern": "^[0-9]+$",
+              "min_length": 4
+            },
+            "segment": {
+              "allowed_values": [
+                "RETAIL",
+                "SME",
+                "PRIVATE",
+                "COMMERCIAL",
+                "CORPORATE"
+              ]
+            }
+          }
+        },
+        "customer_dplk": {
+          "description": "Data customer yang memiliki produk DPLK (Dana Pensiun Lembaga Keuangan)",
+          "columns": [
+            {
+              "name": "cust_no",
+              "type": "string",
+              "nullable": false,
+              "description": "Customer number unique"
+            },
+            {
+              "name": "cif_key",
+              "type": "string",
+              "nullable": false,
+              "description": "Customer Identification Number"
+            },
+            {
+              "name": "customer_name",
+              "type": "string",
+              "nullable": true,
+              "description": "Nama lengkap customer"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date",
+              "nullable": false,
+              "description": "Tanggal data efektif"
+            },
+            {
+              "name": "balance",
+              "type": "decimal(15,2)",
+              "nullable": true,
+              "description": "Saldo DPLK"
+            },
+            {
+              "name": "last_contribution",
+              "type": "decimal(15,2)",
+              "nullable": true,
+              "description": "Kontribusi terakhir"
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "nullable": true,
+              "description": "Status account DPLK"
+            }
+          ],
+          "primary_key": [
+            "cust_no",
+            "as_of_date"
+          ],
+          "partition_column": "as_of_date"
+        }
+      }
+    },
+    "acl_datalake": {
+      "description": "Schema untuk data mart di ACL Data Lake",
+      "tables": {
+        "mart_dpk": {
+          "description": "Data mart Dana Pihak Ketiga (DPK)",
+          "columns": [
+            {
+              "name": "cif_key",
+              "type": "string",
+              "nullable": false,
+              "description": "Customer Identification Number"
+            },
+            {
+              "name": "cur_book_bal_idr",
+              "type": "decimal(15,2)",
+              "nullable": true,
+              "description": "Current book balance dalam IDR"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date",
+              "nullable": false,
+              "description": "Tanggal posisi data"
+            },
+            {
+              "name": "account_number",
+              "type": "string",
+              "nullable": true,
+              "description": "Nomor rekening"
+            },
+            {
+              "name": "product_type",
+              "type": "string",
+              "nullable": true,
+              "description": "Jenis produk DPK"
+            },
+            {
+              "name": "calculated_timestamp",
+              "type": "timestamp",
+              "nullable": true,
+              "description": "Waktu kalkulasi data"
+            }
+          ],
+          "primary_key": [
+            "cif_key",
+            "as_of_date"
+          ],
+          "partition_column": "as_of_date"
+        }
+      }
+    },
+    "prd_acl_datalake": {
+      "description": "Schema untuk data mart production di ACL Data Lake",
+      "tables": {
+        "mart_customer_consent_all": {
+          "description": "Data mart agregasi customer consent dari berbagai sumber",
+          "columns": [
+            {
+              "name": "flag",
+              "type": "string",
+              "nullable": false,
+              "description": "Flag sumber data (ICONS, DPLK, dll)"
+            },
+            {
+              "name": "jumlah",
+              "type": "integer",
+              "nullable": true,
+              "description": "Jumlah customer per kategori"
+            },
+            {
+              "name": "as_of_date",
+              "type": "date",
+              "nullable": false,
+              "description": "Tanggal posisi data"
+            },
+            {
+              "name": "cif_key",
+              "type": "string",
+              "nullable": true,
+              "description": "Customer Identification Number"
+            },
+            {
+              "name": "consent_type",
+              "type": "string",
+              "nullable": true,
+              "description": "Jenis consent"
+            },
+            {
+              "name": "consent_status",
+              "type": "string",
+              "nullable": true,
+              "description": "Status consent"
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "nullable": true,
+              "description": "Region customer"
+            },
+            {
+              "name": "processed_timestamp",
+              "type": "timestamp",
+              "nullable": true,
+              "description": "Waktu data diproses"
+            }
+          ],
+          "primary_key": [
+            "flag",
+            "as_of_date"
+          ],
+          "partition_column": "as_of_date"
+        }
+      }
+    }
+  },
+  "business_rules": {
+    "data_retention": {
+      "testing_data": "30 days",
+      "production_data": "2 years",
+      "audit_logs": "7 years"
+    }
+  }
+}
